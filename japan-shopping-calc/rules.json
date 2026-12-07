@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-11-16",
+  "updatedAt": "2026-12-07",
   "countries": {
     "TH": {
       "minimum": {
@@ -190,14 +190,25 @@
     },
     {
       "id": "depato",
-      "name": "三越伊勢丹・松屋等百貨",
+      "name": "三越伊勢丹等百貨",
       "provider": "Global Blue",
       "fee": {
         "kind": "percent",
         "pct": 1.55
       },
-      "note": "過去約 1.5%～1.55%，新制後官方尚未公告（大丸・松坂屋、高島屋已調為約 2.3%），請以店內公告為準",
-      "source": "ctee"
+      "note": "官方：新制會扣手續費，但沒公布費率，這裡沿用過去的 1.55% 估算；退款只能退到信用卡或 Alipay／WeChat Pay，不能領現金。請以店內公告為準",
+      "source": "isetan"
+    },
+    {
+      "id": "matsuya",
+      "name": "松屋銀座",
+      "provider": "Global Blue",
+      "fee": {
+        "kind": "percent",
+        "pct": 2.37
+      },
+      "note": "官方：含稅購買總額的 2.15%（約未稅金額的 2.37%），店內不退款",
+      "source": "matsuya"
     },
     {
       "id": "shibuya109",
@@ -291,6 +302,14 @@
     "daimaru": {
       "name": "大丸京都店官方：外国のお客様に「輸出免税手続（2026年11月1日からの内容）」（心齋橋、東京、松坂屋上野店同樣寫法）",
       "url": "https://www.daimaru.co.jp/kyoto/service/gaikoku.html"
+    },
+    "matsuya": {
+      "name": "松屋銀座官方：免税ショッピングのご案内（2026年11月1日以降）",
+      "url": "https://www.matsuyaginza.com/jp/ginza/services/in-store/foreign"
+    },
+    "isetan": {
+      "name": "三越伊勢丹官方：November_Tax-Free Procedure",
+      "url": "https://cp.mistore.jp/global/en/taxfree.html"
     }
   },
   "notices": []
