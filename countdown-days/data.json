@@ -103,6 +103,13 @@
       "url": "https://www.ceec.edu.tw/"
     },
     {
+      "id": "tcte-116",
+      "title": "116 統測",
+      "start": "2027-04-24",
+      "end": "2027-04-25",
+      "url": "https://www.tcte.edu.tw/"
+    },
+    {
       "id": "civil-senior-116",
       "title": "116 年高普考",
       "start": "2027-07-02",
@@ -115,11 +122,6 @@
       "start": "2027-07-10",
       "end": "2027-07-11",
       "url": "https://www.ceec.edu.tw/"
-    },
-    {
-      "id": "tcte-116",
-      "title": "116 統測",
-      "url": "https://www.techadmi.edu.tw/"
     }
   ]
 }
