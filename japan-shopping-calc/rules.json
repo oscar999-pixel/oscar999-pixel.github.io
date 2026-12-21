@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-07",
+  "updatedAt": "2026-12-21",
   "countries": {
     "TH": {
       "minimum": {
@@ -310,7 +310,22 @@
     "isetan": {
       "name": "三越伊勢丹官方：November_Tax-Free Procedure",
       "url": "https://cp.mistore.jp/global/en/taxfree.html"
+    },
+    "jpfoodtax": {
+      "name": "內閣官房：「飲食料品に係る消費税率の引下げ」（法律 2026-12-14 成立，2027-04-01 施行）",
+      "url": "https://www.cas.go.jp/jp/seisaku/shouhizei_zeigakukoujo/index.html"
     }
   },
-  "notices": []
+  "notices": [
+    {
+      "id": "jp-food-tax-2027-04",
+      "level": "info",
+      "countries": [
+        "JP"
+      ],
+      "title": "2027/4/1 起日本食品消費稅降為 1%",
+      "body": "日本已立法（2026-12-14 成立）：2027 年 4 月 1 日至 2029 年 3 月 31 日，原本適用 8% 的食品飲料（不含酒類、內用餐飲）消費稅降為 1%，退稅最多也只退 1%。這段期間買的食品，App 的「8% 食品」會算太多，請先選「不退稅」估算。一般商品 10% 不變。",
+      "url": "https://www.cas.go.jp/jp/seisaku/shouhizei_zeigakukoujo/index.html"
+    }
+  ]
 }
