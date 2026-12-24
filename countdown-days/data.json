@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03",
+  "updated": "2026-12-24",
   "holidays": [
     {
       "title": "行憲紀念日",
@@ -100,6 +100,13 @@
       "title": "116 學測",
       "start": "2027-01-22",
       "end": "2027-01-24",
+      "url": "https://www.ceec.edu.tw/"
+    },
+    {
+      "id": "gsat-116-score",
+      "title": "116 學測成績公布",
+      "start": "2027-02-25",
+      "end": "2027-02-25",
       "url": "https://www.ceec.edu.tw/"
     },
     {
