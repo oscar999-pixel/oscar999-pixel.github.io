@@ -1,0 +1,51 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>朋友分享的倒數｜倒數小日子</title><style>
+:root{--bg:#fbf5ee;--surface:#fff;--text:#3a2e28;--text-2:#7a6a60;--accent:#d9573f;--border:#eee2d6}
+@media (prefers-color-scheme:dark){:root{--bg:#171312;--surface:#221d1b;--text:#f2ebe6;--text-2:#b9aea8;--accent:#ff8a6e;--border:#352d29}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.6}
+.page{max-width:480px;margin:0 auto;padding:48px 20px 60px;text-align:center}h1{font-size:22px;margin:0 0 20px}
+.card{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:18px;text-align:left}
+.emoji{font-size:34px}.name{font-size:18px;font-weight:700}.cap{color:var(--text-2);font-size:14px}.num{font-size:36px;font-weight:900;margin-left:auto;white-space:nowrap}.unit{font-size:13px;font-weight:700}
+.btn{display:block;margin:24px 0 10px;padding:15px;border-radius:14px;background:var(--accent);color:#fff;font-weight:700;font-size:17px;text-decoration:none}
+.sub{display:block;color:var(--accent);margin:8px 0}p{color:var(--text-2);font-size:14px}
+</style></head><body><main class="page">
+<h1>朋友分享了一個倒數</h1>
+<div class="card" id="card" hidden><div class="emoji" id="emoji"></div><div><div class="name" id="name"></div><div class="cap" id="cap"></div></div><div class="num" id="num"></div></div>
+<p id="bad" hidden>這個連結好像少了一段，請朋友重新分享一次。</p>
+<a class="btn" id="open" href="#">用「倒數小日子」打開並加入</a>
+<a class="sub" href="https://apps.apple.com/app/id6844029966">還沒有 App？到 App Store 下載</a>
+<p>下載後回到這頁，再按一次上面的按鈕就能加入。倒數只存在你的手機，不用註冊。</p>
+</main><script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var title = (q.get('t') || '').trim().slice(0, 30);
+  var k = q.get('k');
+  var ok = !!title && (k === 's' ? /^\d{4}-\d{2}-\d{2}$/.test(q.get('d') || '') : k === 'l');
+  // App 用同樣的參數；App 自己會再檢查一次
+  document.getElementById('open').href = 'countdowndays://add' + location.search;
+  if (!ok) { document.getElementById('bad').hidden = false; return; }
+  var color = /^[0-9a-f]{6}$/i.test(q.get('c') || '') ? '#' + q.get('c') : '#6b7a8f';
+  document.getElementById('emoji').textContent = q.get('e') || '📅';
+  document.getElementById('name').textContent = title;
+  var cap = '', num = '';
+  if (k === 's') {
+    var p = q.get('d').split('-').map(Number);
+    var r = q.get('r');
+    cap = p[0] + '/' + p[1] + '/' + p[2] + (r === 'yearly' ? '・每年' : r === 'monthly' ? '・每月' : '');
+    if (r !== 'yearly' && r !== 'monthly') {
+      var now = new Date();
+      var days = Math.round((Date.UTC(p[0], p[1] - 1, p[2]) - Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000);
+      num = days > 0 ? days + '<span class="unit">天後</span>' : days === 0 ? '今天' : '';
+    }
+  } else {
+    var M = ['正', '二', '三', '四', '五', '六', '七', '八', '九', '十', '冬', '臘'];
+    var m = Number(q.get('m')), d = Number(q.get('dd'));
+    var dn = d <= 10 ? '初' + ['一','二','三','四','五','六','七','八','九','十'][d - 1] : d < 20 ? '十' + ['一','二','三','四','五','六','七','八','九'][d - 11] : d === 20 ? '二十' : d < 30 ? '廿' + ['一','二','三','四','五','六','七','八','九'][d - 21] : '三十';
+    cap = '農曆' + (q.get('lp') === '1' ? '閏' : '') + (M[m - 1] || '?') + '月' + dn + '・每年';
+  }
+  document.getElementById('cap').textContent = cap;
+  var n = document.getElementById('num');
+  n.innerHTML = num; // 只放自己組的數字和固定字，沒有使用者輸入
+  n.style.color = color;
+  document.getElementById('card').hidden = false;
+})();
+</script></body></html>
