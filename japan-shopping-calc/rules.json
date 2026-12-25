@@ -318,7 +318,7 @@
   },
   "notices": [
     {
-      "id": "jp-food-tax-2027-04",
+      "id": "jp-food-tax-2027-04", "appVersionBelow": "1.1.2",
       "level": "info",
       "countries": [
         "JP"
