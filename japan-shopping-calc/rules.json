@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-21",
+  "updatedAt": "2026-12-28",
   "countries": {
     "TH": {
       "minimum": {
@@ -119,7 +119,7 @@
         "max": 500
       },
       "cashFeeUnverified": true,
-      "note": "11 間市區門市可直接領現金",
+      "note": "11 間市區門市可直接領現金；有報導收 2.3% 手續費，請以店內公告為準",
       "source": "hk01"
     },
     {
@@ -318,7 +318,8 @@
   },
   "notices": [
     {
-      "id": "jp-food-tax-2027-04", "appVersionBelow": "1.1.2",
+      "id": "jp-food-tax-2027-04",
+      "appVersionBelow": "1.1.2",
       "level": "info",
       "countries": [
         "JP"
