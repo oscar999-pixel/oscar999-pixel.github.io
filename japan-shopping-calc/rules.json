@@ -64,6 +64,17 @@
           "url": "https://info.portaldasfinancas.gov.pt/pt/at/Divulgacao/publicacoes_internas/Newsletter_AT/Documents/Newsletter-38-dezembro-2025.pdf"
         }
       ]
+    },
+    "VN": {
+      "taxPct": 10,
+      "model": {
+        "kind": "net",
+        "pct": 7.7,
+        "how": "VAT 10% 的 85%（銀行收 15% 手續費），約含稅價的 7.7%"
+      },
+      "notes": [
+        "2026 年的 8% VAT 優惠稅率已經結束，2027-01-01 起回到 10%。"
+      ]
     }
   },
   "stores": [
