@@ -30,8 +30,9 @@
   if (k === 's') {
     var p = q.get('d').split('-').map(Number);
     var r = q.get('r');
-    cap = p[0] + '/' + p[1] + '/' + p[2] + (r === 'yearly' ? '・每年' : r === 'monthly' ? '・每月' : '');
-    if (r !== 'yearly' && r !== 'monthly') {
+    var REP = { yearly: '・每年', monthly: '・每月', weekly: '・每週', biweekly: '・隔週' };
+    cap = p[0] + '/' + p[1] + '/' + p[2] + (REP[r] || '');
+    if (!REP[r]) {
       var now = new Date();
       var days = Math.round((Date.UTC(p[0], p[1] - 1, p[2]) - Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000);
       num = days > 0 ? days + '<span class="unit">天後</span>' : days === 0 ? '今天' : '';
